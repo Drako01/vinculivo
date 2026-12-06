@@ -16,6 +16,10 @@ const SECRET = /\b(?:api[_-]?key|access[_-]?token|secret|password|private[_-]?ke
 const PRIVATE_KEY = /-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----/i;
 const TOKEN_PATTERN = /\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|AKIA[A-Z0-9]{16}|Bearer\s+[A-Za-z0-9._~+\/-]{16,})/i;
 const MAX_SECTION_CHARS = 1600;
+/** Bounds of one documentation scan, shared by the Control Center and the MCP server. */
+export const SCAN_LIMITS = { maxDiscovered: 900, maxFiles: 180, maxFileBytes: 150_000 } as const;
+/** Folders never scanned for documentation. */
+export const SKIPPED_FOLDERS = ['.git', 'node_modules', 'dist', 'build', 'out', 'vendor', 'coverage', '.next', '.vscode-test'] as const;
 
 export function sha256(input: string): string { return createHash('sha256').update(input, 'utf8').digest('hex'); }
 

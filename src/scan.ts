@@ -4,12 +4,10 @@ import { promisify } from 'node:util';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import { createHash } from 'node:crypto';
-import { ContextRecord, indexMarkdown, isRelevantMarkdown, sha256 } from './core';
+import { ContextRecord, indexMarkdown, isRelevantMarkdown, SCAN_LIMITS, sha256, SKIPPED_FOLDERS } from './core';
 import { safeRelativePath } from './intelligence';
 const execFileAsync = promisify(execFile);
-const MAX_DISCOVERED = 900;
-const MAX_FILES = 180;
-const MAX_FILE_BYTES = 150_000;
+const { maxDiscovered: MAX_DISCOVERED, maxFiles: MAX_FILES, maxFileBytes: MAX_FILE_BYTES } = SCAN_LIMITS;
 const previousKey = (folder: vscode.WorkspaceFolder) => `vinculivo.hashes.v2.${sha256(folder.uri.toString())}`;
 
 export interface ScanResult {
@@ -69,7 +67,7 @@ export async function scanWorkspace(folder:vscode.WorkspaceFolder,state:vscode.M
   if(!vscode.workspace.isTrusted){throw new Error('Trust the workspace before indexing its documentation.');}
   if(!['file','vscode-remote'].includes(folder.uri.scheme)){throw new Error('Unsupported workspace scheme: only local or remote file workspaces are readable.');}
   const files=await vscode.workspace.findFiles(new vscode.RelativePattern(folder,'**/*.md'),
-    '**/{.git,node_modules,dist,build,out,vendor,coverage,.next,.vscode-test}/**',MAX_DISCOVERED);
+    `**/{${SKIPPED_FOLDERS.join(',')}}/**`,MAX_DISCOVERED);
   const previous=state.get<Record<string,string>>(previousKey(folder),{});
   const next:Record<string,string>={};
   let count=0,changed=0,skipped=0,partial=files.length>=MAX_DISCOVERED;
