@@ -12,3 +12,4 @@ tsconfig.json
 *.vsix
 *.vsix.sha256
 *.log
+tsconfig.mcp.json

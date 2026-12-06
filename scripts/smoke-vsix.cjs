@@ -19,7 +19,7 @@ for(let i=0;i<entryCount;i++){
  const name=buffer.subarray(pos+46,pos+46+nameLen).toString('utf8');if(name.includes('..')||name.startsWith('/'))fail('unsafe archive entry path');
  entries.set(name,{compression,length,offset});pos+=46+nameLen+extraLen+commentLen;
 }
-for(const required of ['extension.vsixmanifest','extension/package.json','extension/dist/extension.js','extension/media/brand/vinculivo-activity-bar.svg','extension/media/brand/vinculivo-icon-256.png']){
+for(const required of ['extension.vsixmanifest','extension/package.json','extension/dist/extension.js','extension/dist/mcp.mjs','extension/dist/mcp-tools.json','extension/media/brand/vinculivo-activity-bar.svg','extension/media/brand/vinculivo-icon-256.png']){
  if(!entries.has(required))fail('missing '+required);
 }
 for(const disallowed of ['extension/src/extension.ts','extension/test/core.test.cjs','extension/.github/workflows/ci.yml','extension/vinculivo.vsix.sha256']){if(entries.has(disallowed))fail('packaged development file '+disallowed)}

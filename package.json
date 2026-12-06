@@ -2,7 +2,7 @@
   "name": "vinculivo",
   "displayName": "Vinculivo",
   "description": "Local-first verified project context, decision governance and multi-agent handoff for VS Code",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "armotusitio",
   "author": {
     "name": "Alejandro Daniel Di Stefano",
@@ -113,20 +113,34 @@
       }
     }
   },
+  "armotusitio": {
+    "mcp": {
+      "protocol": 1,
+      "command": "node",
+      "args": [
+        "dist/mcp.mjs",
+        "mcp"
+      ],
+      "tools": "dist/mcp-tools.json"
+    }
+  },
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.mcp.json",
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test test/*.test.cjs",
+    "test": "npm run build && npm run build:mcp && node --test test/*.test.cjs",
     "verify": "npm run typecheck && npm run test",
-    "package:vsix": "npm run build && vsce package --no-dependencies --out vinculivo.vsix && node scripts/smoke-vsix.cjs vinculivo.vsix",
-    "vscode:prepublish": "npm run build",
-    "brand:verify": "node scripts/verify-brand.cjs"
+    "package:vsix": "npm run build && npm run build:mcp && vsce package --no-dependencies --out vinculivo.vsix && node scripts/smoke-vsix.cjs vinculivo.vsix",
+    "vscode:prepublish": "npm run build && npm run build:mcp",
+    "brand:verify": "node scripts/verify-brand.cjs",
+    "build:mcp": "node scripts/build-mcp.mjs"
   },
   "devDependencies": {
+    "@armotusitio/mcp-kit": "^0.1.1",
     "@types/node": "^22.0.0",
     "@types/vscode": "^1.96.0",
     "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.28.2",
     "typescript": "^5.7.3"
   },
   "preview": false

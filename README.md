@@ -47,6 +47,7 @@ El logo aprobado es **la fuente de verdad**: anillo circular, tres nodos exterio
 | **Evidence ecosystem** | Explicitly import JSON reports using `vinculivo-evidence-v1`. Extensions can register opt-in providers through the exported API. | Imported reports are third-party/user-provided assertions, **not independently validated**. No claim of live integration until adapters are implemented upstream. |
 | **Control Center** | Full editor-area workbench with Overview, Decisions, Preflight and Evidence, filtering, responsive layout, source navigation and keyboard focus states. | Activity Bar icon monochrome and derived from the official logo. Theme-aware colors, strict Webview CSP. |
 | **Engineering hygiene** | Modular TypeScript, tests for parser, lifecycle, signals, budgets, portability and Webview script syntax. | PR CI runs Ubuntu, Windows and macOS against the exact PR head; VSIX candidate produced on Linux only. Publication reuses the verified PR artifact. |
+| **AI agents (MCP)** | `vinculivo_project_context` gives Lola in the ArmotuSitio IDE, Claude Code, Codex and any MCP client the documentation sections relevant to a task, with file and line, plus a Markdown handoff. Start it with `node dist/mcp.mjs mcp` from the extension folder. | Read-only: it indexes documentation only. Recorded decisions and imported evidence stay in the Control Center. |
 
 ### UI and brand
 

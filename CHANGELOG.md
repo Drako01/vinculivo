@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0] — Project context for AI agents (MCP)
+
+- Read-only MCP server (`dist/mcp.mjs`, built with `@armotusitio/mcp-kit`): `vinculivo_project_context` indexes the same
+  documentation as the Control Center and returns the sections relevant to a task, with file and line, plus a Markdown
+  handoff. Lola in the ArmotuSitio IDE runs it without asking. The package declares it under `armotusitio.mcp`.
+- The scan limits and skipped folders are shared by the Control Center and the MCP server.
+
 ## [0.3.0] — Markdown handoff export and stable release
 
 - Save the reviewed handoff as a Markdown file from Preflight or the Command Palette. The saved file matches
